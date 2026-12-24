@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Envío por WhatsApp · Administración Merlo</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:560px;margin:0 auto;padding:20px;text-align:center;color:#152030}
+img{max-width:200px}
+textarea{width:100%;box-sizing:border-box;height:150px;font:inherit;padding:12px;border:1px solid #bbc;border-radius:10px}
+button{font:inherit;font-weight:700;width:100%;padding:14px;margin-top:10px;border:0;border-radius:30px;color:#fff;background:#128c4a;cursor:pointer}
+#c{background:#0b4a8f}
+p{color:#5b6b7c}
+</style>
+</head>
+<body>
+<img src="/logo.png" alt="Administración Merlo">
+<h2>Enviar alquileres por WhatsApp</h2>
+<textarea id="t">Tenemos alquileres en Merlo Centro, cerca de la estación. Mirá fotos, videos y precios en https://admimerlo.com.ar/ o escribinos por WhatsApp al 11 6015 1357 o al 11 5016 7802.</textarea>
+<button id="w">Abrir WhatsApp y elegir contacto</button>
+<button id="c">Copiar mensaje</button>
+<p>No envía nada solo: elegís el contacto en WhatsApp y apretás enviar.<br>v3 · 24/12/2026</p>
+<script>
+const t=document.getElementById('t'),c=document.getElementById('c');
+document.getElementById('w').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(t.value),'_blank');
+c.onclick=()=>navigator.clipboard.writeText(t.value).then(()=>c.textContent='Copiado',()=>{t.select();c.textContent='Apretá Ctrl+C'});
+</script>
+</body>
+</html>
